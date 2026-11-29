@@ -2,18 +2,18 @@
 // 1
 
 const nomeCliente = "Padaria Central";
-let tipoProjeto = ["LANDING_PAGE", "INSTITUCIONAL", "E-COMMERCE"];
+let tipoProjeto = "E-COMMERCE";
 let horasDev = 40;
 let valotHoraDev = 75
 let taxaInfraServidor = 150;
 let clienteParceiro = true;
-let prazoUrgente = true
+let prazoUrgente = false
 const codPromocional = "100";
 
 // 2
 
 function calcularCustoBruto(horas, valorHora, taxaServidor = 120) {
-   const maoObra = (horas * valorHora) + taxaServidor;
+    const maoObra = (horas * valorHora) + taxaServidor;
     return maoObra;
 }
 
@@ -25,9 +25,9 @@ console.log(`Valor total de Custo Bruto: R$ ${valorBruto.toFixed(2)}.`);
 function classificarPorteProjeto(horas) {
     if (horas <= 20) {
         return "PORTE PEQUENO"
-    } else if (horas >21 && horas <= 50) {
-        return "PORTE MÉDIO" 
-    } else if (horas >50) {
+    } else if (horas > 21 && horas <= 50) {
+        return "PORTE MÉDIO"
+    } else if (horas > 50) {
         return "PORTE GRANDE"
     }
 }
@@ -41,25 +41,25 @@ console.log(`Porte do Projeto: ${porteProjeto}.`);
 const cupomOficial = 100;
 
 function calcularDesconto(valorBruto, eParceiro, codigoCupom) {
-    const validarCupom = (codigoCupom === cupomOficial);        
+    const validarCupom = (codigoCupom === cupomOficial);
     if (eParceiro == true && validarCupom == true) {
-        const valorFinal = valorBruto - (valorBruto * 0.15)
-        return valorFinal;
-    } else if(eParceiro == true) {
-        const valorFinal = valorBruto - (valorBruto * 0.10)
-        return valorFinal;
+        const valorDesconto = (valorBruto * 0.15)
+        return valorDesconto;
+    } else if (eParceiro == true) {
+        const valorDesconto = (valorBruto * 0.10)
+        return valorDesconto;
     } else {
-        const valorFinal = valorBruto
-        return valorFinal;
-    }    
+        const valorDesconto = 0
+        return valorDesconto;
+    }
 }
 
-let valorComDesconto = calcularDesconto(valorBruto, clienteParceiro, codPromocional)
-console.log(`Valor final com descontos aplicados: R$ ${valorComDesconto.toFixed(2)}.`);
+let valorDesconto = calcularDesconto(valorBruto, clienteParceiro, codPromocional)
+console.log(`Valor final com descontos aplicados: R$ ${valorDesconto.toFixed(2)}.`);
 
 // 5 
 
-function calcularTaxaUrgencia(valorBruto, prazoUrgente) {    
+function calcularTaxaUrgencia(valorBruto, prazoUrgente) {
     if (prazoUrgente === true) {
         const taxa = valorBruto * 0.20;
         return taxa;
@@ -74,7 +74,23 @@ console.log(`O valor da taxa adicional é de : R$ ${adicionalUrgencia.toFixed(2)
 
 // 6 
 
+const gerarRelatorioProposta = function (cliente, tipo, porte, bruto, desconto, urgencia, valorFinal) {
+    console.log(`==================================================
+           PROPOSTA COMERCIAL • TECHSOLUTIONS
+==================================================
+Cliente: ${cliente}
+Serviço: ${tipo} | Classificação: ${porte}
+--------------------------------------------------
+Valor Bruto dos Serviços:    R$ ${bruto}
+Desconto Comercial Aplicado: R$ ${desconto}
+Taxa Adicional de Urgência:  R$ ${urgencia}
+--------------------------------------------------
+VALOR TOTAL DA PROPOSTA:     R$ ${valorFinal}
+==================================================`)
+}
 
+// 7 
 
+let valorFinalProposta = valorBruto - valorDesconto + adicionalUrgencia;
 
-
+console.log(gerarRelatorioProposta(nomeCliente, tipoProjeto, porteProjeto, valorBruto, valorDesconto, adicionalUrgencia, valorFinalProposta));
