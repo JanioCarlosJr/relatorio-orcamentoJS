@@ -16,7 +16,23 @@ function calcularCustoBruto(horas, valorHora, taxaServidor = 120) {
 }
 
 let custoBruto = calcularCustoBruto(horasDev, valotHoraDev, taxaInfraServidor);
-
-console.log(custoBruto)
+console.log(`Valor total de Custo Bruto: R$ ${custoBruto.toFixed(2)}.`);
 
 // 2
+
+function classificarPorteProjeto(horas) {
+    if (horas <= 20) {
+        return "PORTE PEQUENO"
+    } else if (horas >21 && horas <= 50) {
+        return "PORTE MÉDIO" 
+    } else if (horas >50) {
+        return "PORTE GRANDE"
+    }
+}
+
+let porteProjeto = classificarPorteProjeto(horasDev);
+console.log(porteProjeto);
+
+
+// 3 
+
