@@ -7,7 +7,7 @@ let horasDev = 40;
 let valotHoraDev = 75
 let taxaInfraServidor = 150;
 let clienteParceiro = true;
-let prazoUrgente = false
+let prazoUrgente = true
 const codPromocional = "100";
 
 // 2
@@ -17,8 +17,8 @@ function calcularCustoBruto(horas, valorHora, taxaServidor = 120) {
     return maoObra;
 }
 
-let custoBruto = calcularCustoBruto(horasDev, valotHoraDev, taxaInfraServidor);
-console.log(`Valor total de Custo Bruto: R$ ${custoBruto.toFixed(2)}.`);
+let valorBruto = calcularCustoBruto(horasDev, valotHoraDev, taxaInfraServidor);
+console.log(`Valor total de Custo Bruto: R$ ${valorBruto.toFixed(2)}.`);
 
 // 3
 
@@ -54,10 +54,25 @@ function calcularDesconto(valorBruto, eParceiro, codigoCupom) {
     }    
 }
 
-let valorComDesconto = calcularDesconto(custoBruto, clienteParceiro, codPromocional)
+let valorComDesconto = calcularDesconto(valorBruto, clienteParceiro, codPromocional)
 console.log(`Valor final com descontos aplicados: R$ ${valorComDesconto.toFixed(2)}.`);
 
 // 5 
+
+function calcularTaxaUrgencia(valorBruto, prazoUrgente) {    
+    if (prazoUrgente === true) {
+        const taxa = valorBruto * 0.20;
+        return taxa;
+    } else {
+        const taxa = 0
+        return taxa;
+    }
+}
+
+const adicionalUrgencia = calcularTaxaUrgencia(valorBruto, prazoUrgente);
+console.log(`O valor da taxa adicional é de : R$ ${adicionalUrgencia.toFixed(2)}`)
+
+// 6 
 
 
 
