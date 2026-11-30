@@ -81,11 +81,11 @@ const gerarRelatorioProposta = function (cliente, tipo, porte, bruto, desconto, 
 Cliente: ${cliente}
 Serviço: ${tipo} | Classificação: ${porte}
 --------------------------------------------------
-Valor Bruto dos Serviços:    R$ ${bruto}
-Desconto Comercial Aplicado: R$ ${desconto}
-Taxa Adicional de Urgência:  R$ ${urgencia}
+Valor Bruto dos Serviços:    R$ ${bruto.toFixed(2)}
+Desconto Comercial Aplicado: R$ ${desconto.toFixed(2)}
+Taxa Adicional de Urgência:  R$ ${urgencia.toFixed(2)}
 --------------------------------------------------
-VALOR TOTAL DA PROPOSTA:     R$ ${valorFinal}
+VALOR TOTAL DA PROPOSTA:     R$ ${valorFinal.toFixed(2)}
 ==================================================`)
 }
 
@@ -93,4 +93,4 @@ VALOR TOTAL DA PROPOSTA:     R$ ${valorFinal}
 
 let valorFinalProposta = valorBruto - valorDesconto + adicionalUrgencia;
 
-console.log(gerarRelatorioProposta(nomeCliente, tipoProjeto, porteProjeto, valorBruto, valorDesconto, adicionalUrgencia, valorFinalProposta));
+gerarRelatorioProposta(nomeCliente, tipoProjeto, porteProjeto, valorBruto, valorDesconto, adicionalUrgencia, valorFinalProposta);
